@@ -2,11 +2,14 @@ import React from 'react';
 import { View, Text } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
-import { mockTasks, mockTugboatList } from '@/data/mockTasks';
-import { mockChannelAlerts } from '@/data/mockRecords';
+import { useAppStore } from '@/store';
+import { mockTugboatList } from '@/data/mockTasks';
 
 const MapPage: React.FC = () => {
-  const activeTasks = mockTasks.filter(
+  const tasks = useAppStore(state => state.tasks);
+  const channelAlerts = useAppStore(state => state.channelAlerts);
+
+  const activeTasks = tasks.filter(
     t => t.status === 'pending' || t.status === 'accepted' || t.status === 'in_progress'
   );
 
@@ -95,7 +98,7 @@ const MapPage: React.FC = () => {
           </View>
         ))}
 
-        {mockChannelAlerts.map((alert, index) => (
+        {channelAlerts.map((alert, index) => (
           <View
             key={alert.id}
             className={`${styles.marker} ${styles.alert}`}
@@ -121,7 +124,7 @@ const MapPage: React.FC = () => {
             <Text className={styles.statLabel}>作业拖轮</Text>
           </View>
           <View className={styles.statItem}>
-            <Text className={styles.statNumber}>{mockChannelAlerts.length}</Text>
+            <Text className={styles.statNumber}>{channelAlerts.length}</Text>
             <Text className={styles.statLabel}>航道提醒</Text>
           </View>
         </View>
@@ -145,7 +148,7 @@ const MapPage: React.FC = () => {
       <View className={styles.alertPanel}>
         <Text className={styles.alertTitle}>航道提醒</Text>
         <View className={styles.alertList}>
-          {mockChannelAlerts.map(alert => (
+          {channelAlerts.map(alert => (
             <Text key={alert.id} className={styles.alertItem}>
               {alert.title}
             </Text>

@@ -3,8 +3,8 @@ import { View, Text, Input, Textarea } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { getTaskById } from '@/data/mockTasks';
-import type { Task } from '@/types';
+import { useAppStore } from '@/store';
+import type { Task, TaskNode } from '@/types';
 
 interface ExecuteData {
   fuelConsumption: string;
@@ -22,6 +22,10 @@ const steps = [
 const TaskExecutePage: React.FC = () => {
   const router = useRouter();
   const taskId = router.params.id;
+  const tasks = useAppStore(state => state.tasks);
+  const getTaskById = useAppStore(state => state.getTaskById);
+  const addTaskNode = useAppStore(state => state.addTaskNode);
+  const updateTaskCompletion = useAppStore(state => state.updateTaskCompletion);
   const [task, setTask] = useState<Task | null>(null);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [executeData, setExecuteData] = useState<ExecuteData>({
@@ -40,15 +44,29 @@ const TaskExecutePage: React.FC = () => {
         setCurrentStep(doneCount < 3 ? doneCount : 2);
       }
     }
-  }, [taskId]);
+  }, [taskId, tasks, getTaskById]);
 
   const handleNodeAction = (stepIndex: number) => {
     const step = steps[stepIndex];
+    const stepLabels: Record<string, string> = {
+      departure: '出发',
+      arrival: '到达',
+      completion: '完成'
+    };
     Taro.showModal({
       title: `确认${step.label}`,
       content: `确定要上报${step.label}节点吗？`,
       success: (res) => {
-        if (res.confirm) {
+        if (res.confirm && taskId) {
+          const node: TaskNode = {
+            id: `node_${Date.now()}`,
+            type: step.key as 'departure' | 'arrival' | 'completion',
+            time: new Date().toISOString(),
+            operatorId: 'c1',
+            operatorName: '张船长',
+            remark: `${stepLabels[step.key]}节点已上报`
+          };
+          addTaskNode(taskId, node);
           Taro.showToast({
             title: `${step.label}成功`,
             icon: 'success'
@@ -111,7 +129,12 @@ const TaskExecutePage: React.FC = () => {
       title: '确认完成',
       content: '确定要完成该任务吗？完成后将提交所有数据。',
       success: (res) => {
-        if (res.confirm) {
+        if (res.confirm && taskId) {
+          updateTaskCompletion(taskId, {
+            fuelConsumption: parseFloat(executeData.fuelConsumption),
+            abnormalDescription: executeData.abnormalDescription || undefined,
+            remark: executeData.remark || undefined
+          });
           Taro.showToast({
             title: '任务已完成',
             icon: 'success',

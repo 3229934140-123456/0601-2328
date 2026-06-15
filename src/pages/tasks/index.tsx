@@ -5,7 +5,7 @@ import classnames from 'classnames';
 import styles from './index.module.scss';
 import TaskCard from '@/components/TaskCard';
 import EmptyState from '@/components/EmptyState';
-import { mockTasks, getTasksByStatus } from '@/data/mockTasks';
+import { useAppStore } from '@/store';
 import type { Task, UserRole, TaskStatus } from '@/types';
 
 const tabs = [
@@ -18,19 +18,22 @@ const tabs = [
 const TasksPage: React.FC = () => {
   const [currentRole, setCurrentRole] = useState<UserRole>('captain');
   const [activeTab, setActiveTab] = useState<string>('all');
+  const tasks = useAppStore(state => state.tasks);
+  const getTasksByStatus = useAppStore(state => state.getTasksByStatus);
+  const acceptTask = useAppStore(state => state.acceptTask);
 
   const filteredTasks = useMemo(() => {
     return getTasksByStatus(activeTab);
-  }, [activeTab]);
+  }, [activeTab, tasks, getTasksByStatus]);
 
   const stats = useMemo(() => {
     return {
-      total: mockTasks.length,
-      pending: mockTasks.filter(t => t.status === 'pending').length,
-      inProgress: mockTasks.filter(t => t.status === 'in_progress' || t.status === 'accepted').length,
-      completed: mockTasks.filter(t => t.status === 'completed').length
+      total: tasks.length,
+      pending: tasks.filter(t => t.status === 'pending').length,
+      inProgress: tasks.filter(t => t.status === 'in_progress' || t.status === 'accepted').length,
+      completed: tasks.filter(t => t.status === 'completed').length
     };
-  }, []);
+  }, [tasks]);
 
   const handleRoleChange = (role: UserRole) => {
     setCurrentRole(role);
@@ -41,6 +44,7 @@ const TasksPage: React.FC = () => {
   };
 
   const handleAcceptTask = (taskId: string) => {
+    acceptTask(taskId);
     Taro.showToast({
       title: '接单成功',
       icon: 'success',

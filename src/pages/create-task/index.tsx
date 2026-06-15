@@ -4,6 +4,7 @@ import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import { mockShipList, mockBerthList } from '@/data/mockTasks';
+import { useAppStore } from '@/store';
 import type { TaskType } from '@/types';
 
 interface FormData {
@@ -25,6 +26,7 @@ const taskTypes: { key: TaskType; name: string; icon: string }[] = [
 ];
 
 const CreateTaskPage: React.FC = () => {
+  const createTask = useAppStore(state => state.createTask);
   const [formData, setFormData] = useState<FormData>({
     type: 'docking',
     shipId: '',
@@ -111,12 +113,28 @@ const CreateTaskPage: React.FC = () => {
       content: '确定要创建该拖带任务吗？',
       success: (res) => {
         if (res.confirm) {
+          const ship = mockShipList.find(s => s.id === formData.shipId)!;
+          const berth = mockBerthList.find(b => b.id === formData.berthId)!;
+          const typeName = taskTypes.find(t => t.key === formData.type)!.name;
+
+          const newTask = createTask({
+            type: formData.type,
+            typeName,
+            ship,
+            berth,
+            tugboatCount: formData.tugboatCount,
+            scheduledTime: formData.scheduledTime || new Date(Date.now() + 3600 * 1000).toISOString(),
+            remark: formData.remark,
+            dispatcherId: 'd1',
+            dispatcherName: '调度员-王工'
+          });
+
           Taro.showToast({
             title: '创建成功',
             icon: 'success',
             duration: 2000
           });
-          console.log('[CreateTask] 创建任务:', formData);
+          console.log('[CreateTask] 创建任务:', newTask);
           setTimeout(() => {
             Taro.navigateBack();
           }, 1500);

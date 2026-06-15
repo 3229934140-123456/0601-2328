@@ -3,8 +3,7 @@ import { View, Text, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { mockStatistics } from '@/data/mockRecords';
-import { getCompletedTasks } from '@/data/mockRecords';
+import { useAppStore } from '@/store';
 import dayjs from 'dayjs';
 
 const timeFilters = [
@@ -16,12 +15,16 @@ const timeFilters = [
 
 const RecordsPage: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('month');
+  const tasks = useAppStore(state => state.tasks);
+  const statistics = useAppStore(state => state.statistics);
+  const getTasksByStatus = useAppStore(state => state.getTasksByStatus);
 
   const completedTasks = useMemo(() => {
-    return getCompletedTasks();
-  }, []);
+    const records = getTasksByStatus('completed');
+    return [...records].reverse();
+  }, [tasks, getTasksByStatus]);
 
-  const maxCount = Math.max(...mockStatistics.monthlyData.map(d => d.count));
+  const maxCount = Math.max(...statistics.monthlyData.map(d => d.count));
 
   const handleFilterChange = (key: string) => {
     setActiveFilter(key);
@@ -43,19 +46,19 @@ const RecordsPage: React.FC = () => {
         <Text className={styles.statsTitle}>任务统计</Text>
         <View className={styles.statsGrid}>
           <View className={styles.statCard}>
-            <Text className={styles.statNumber}>{mockStatistics.totalTasks}</Text>
+            <Text className={styles.statNumber}>{statistics.totalTasks}</Text>
             <Text className={styles.statLabel}>总任务数</Text>
           </View>
           <View className={styles.statCard}>
-            <Text className={styles.statNumber}>{mockStatistics.completedTasks}</Text>
+            <Text className={styles.statNumber}>{statistics.completedTasks}</Text>
             <Text className={styles.statLabel}>已完成</Text>
           </View>
           <View className={styles.statCard}>
-            <Text className={styles.statNumber}>{mockStatistics.totalFuelConsumption}</Text>
+            <Text className={styles.statNumber}>{statistics.totalFuelConsumption}</Text>
             <Text className={styles.statLabel}>总油耗(吨)</Text>
           </View>
           <View className={styles.statCard}>
-            <Text className={styles.statNumber}>{mockStatistics.avgDuration}</Text>
+            <Text className={styles.statNumber}>{statistics.avgDuration}</Text>
             <Text className={styles.statLabel}>平均时长(分钟)</Text>
           </View>
         </View>
@@ -66,7 +69,7 @@ const RecordsPage: React.FC = () => {
         <View className={styles.chartContainer}>
           <View className={`${styles.gridLine} ${styles.top}`} />
           <View className={`${styles.gridLine} ${styles.middle}`} />
-          {mockStatistics.monthlyData.map((item, index) => (
+          {statistics.monthlyData.map((item, index) => (
             <View key={index} className={styles.barGroup}>
               <View
                 className={styles.bar}

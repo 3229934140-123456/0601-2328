@@ -3,7 +3,7 @@ import { View, Text, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { mockMessages, getUnreadCount } from '@/data/mockMessages';
+import { useAppStore } from '@/store';
 import type { Message, MessageType } from '@/types';
 import dayjs from 'dayjs';
 
@@ -23,11 +23,14 @@ const typeIconMap: Record<MessageType, string> = {
 
 const MessagesPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [messages, setMessages] = useState<Message[]>(mockMessages);
+  const messages = useAppStore(state => state.messages);
+  const markAllMessagesRead = useAppStore(state => state.markAllMessagesRead);
+  const markMessageRead = useAppStore(state => state.markMessageRead);
+  const getUnreadMessageCount = useAppStore(state => state.getUnreadMessageCount);
 
   const unreadCount = useMemo(() => {
-    return getUnreadCount();
-  }, []);
+    return getUnreadMessageCount();
+  }, [messages, getUnreadMessageCount]);
 
   const filteredMessages = useMemo(() => {
     if (activeTab === 'all') return messages;
@@ -43,6 +46,9 @@ const MessagesPage: React.FC = () => {
 
   const handleMessageClick = (message: Message) => {
     console.log('[Messages] 点击消息:', message.id);
+    if (!message.isRead) {
+      markMessageRead(message.id);
+    }
     if (message.taskId) {
       Taro.navigateTo({
         url: `/pages/task-detail/index?id=${message.taskId}`
@@ -56,7 +62,7 @@ const MessagesPage: React.FC = () => {
       content: '确定将所有消息标记为已读吗？',
       success: (res) => {
         if (res.confirm) {
-          setMessages(prev => prev.map(m => ({ ...m, isRead: true })));
+          markAllMessagesRead();
           Taro.showToast({
             title: '已全部标为已读',
             icon: 'success'

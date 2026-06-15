@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { View, Text, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
-import { mockHandoverRecords } from '@/data/mockRecords';
-import { mockTasks } from '@/data/mockTasks';
+import { useAppStore } from '@/store';
 import dayjs from 'dayjs';
 
 const HandoverPage: React.FC = () => {
-  const pendingTasks = mockTasks.filter(
-    t => t.status === 'pending' || t.status === 'accepted'
-  );
+  const tasks = useAppStore(state => state.tasks);
+  const handoverRecords = useAppStore(state => state.handoverRecords);
+  const addHandoverRecord = useAppStore(state => state.addHandoverRecord);
+  const [isHandoverSubmitted, setIsHandoverSubmitted] = useState(false);
+
+  const pendingTasks = useMemo(() => {
+    return tasks.filter(
+      t => t.status === 'pending' || t.status === 'accepted'
+    );
+  }, [tasks]);
 
   const handleCreateHandover = () => {
     Taro.showModal({
@@ -17,6 +23,17 @@ const HandoverPage: React.FC = () => {
       content: '确定要创建交接班记录吗？',
       success: (res) => {
         if (res.confirm) {
+          const pendingTaskIds = pendingTasks.slice(0, 5).map(t => t.id);
+          addHandoverRecord({
+            shiftType: new Date().getHours() >= 8 && new Date().getHours() < 20 ? 'day' : 'night',
+            handoverPersonId: 'd1',
+            handoverPersonName: '调度员-王工',
+            takeoverPersonId: 'd2',
+            takeoverPersonName: '调度员-李工',
+            pendingTasks: pendingTaskIds,
+            remarks: `共交接${pendingTaskIds.length}项待办任务`
+          });
+          setIsHandoverSubmitted(true);
           Taro.showToast({
             title: '交班申请已提交',
             icon: 'success'
@@ -98,7 +115,7 @@ const HandoverPage: React.FC = () => {
       <View className={styles.historySection}>
         <Text className={styles.sectionTitle}>最近交接班</Text>
         <View className={styles.historyList}>
-          {mockHandoverRecords.map(record => (
+          {handoverRecords.map(record => (
             <View key={record.id} className={styles.historyCard}>
               <View className={styles.cardHeader}>
                 <View className={styles.shiftType}>

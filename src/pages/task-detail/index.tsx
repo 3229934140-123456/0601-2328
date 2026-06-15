@@ -3,7 +3,7 @@ import { View, Text, ScrollView } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { getTaskById } from '@/data/mockTasks';
+import { useAppStore } from '@/store';
 import type { Task, TaskNode } from '@/types';
 import dayjs from 'dayjs';
 
@@ -16,6 +16,9 @@ const nodeNames: Record<string, string> = {
 const TaskDetailPage: React.FC = () => {
   const router = useRouter();
   const taskId = router.params.id;
+  const tasks = useAppStore(state => state.tasks);
+  const getTaskById = useAppStore(state => state.getTaskById);
+  const acceptTask = useAppStore(state => state.acceptTask);
   const [task, setTask] = useState<Task | null>(null);
 
   useEffect(() => {
@@ -30,18 +33,21 @@ const TaskDetailPage: React.FC = () => {
         });
       }
     }
-  }, [taskId]);
+  }, [taskId, tasks, getTaskById]);
 
   const formatTime = (time: string) => {
     return dayjs(time).format('YYYY-MM-DD HH:mm');
   };
 
   const handleAccept = () => {
-    Taro.showToast({
-      title: '接单成功',
-      icon: 'success'
-    });
-    console.log('[TaskDetail] 接单:', taskId);
+    if (taskId) {
+      acceptTask(taskId);
+      Taro.showToast({
+        title: '接单成功',
+        icon: 'success'
+      });
+      console.log('[TaskDetail] 接单:', taskId);
+    }
   };
 
   const handleExecute = () => {
