@@ -1,0 +1,297 @@
+@use '@/styles/variables.scss' as *;
+
+.mapPage {
+  height: 100vh;
+  background-color: $color-water;
+  position: relative;
+  overflow: hidden;
+
+  .mapContainer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #e8f3ff 0%, #d4e8fd 100%);
+
+    .waterPattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.3;
+
+      .wave {
+        position: absolute;
+        width: 100%;
+        height: 2rpx;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 20rpx,
+          rgba(22, 93, 255, 0.3) 20rpx,
+          rgba(22, 93, 255, 0.3) 40rpx
+        );
+      }
+    }
+
+    .channel {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 20%;
+      bottom: 20%;
+      border: 4rpx dashed rgba(22, 93, 255, 0.5);
+      border-radius: 50%;
+    }
+
+    .dockArea {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 25%;
+      background: linear-gradient(180deg, #b8d4a8 0%, #c5dbb8 100%);
+      border-bottom: 4rpx solid #8b9e7a;
+
+      .dockLabel {
+        position: absolute;
+        bottom: 16rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: $font-size-sm;
+        color: #5a6b4e;
+        font-weight: $font-weight-medium;
+      }
+    }
+
+    .berthList {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 5%;
+    }
+  }
+
+  .mapMarkers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+
+    .marker {
+      position: absolute;
+      pointer-events: auto;
+      transform: translate(-50%, -100%);
+
+      &.task {
+        .markerIcon {
+          width: 64rpx;
+          height: 64rpx;
+          border-radius: $radius-round;
+          background: linear-gradient(135deg, $color-warning 0%, #ff9a3c 100%);
+          box-shadow: 0 4rpx 12rpx rgba(255, 125, 0, 0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          animation: pulse 2s infinite;
+
+          .markerText {
+            font-size: 24rpx;
+            color: $color-text-white;
+            font-weight: $font-weight-bold;
+          }
+        }
+      }
+
+      &.tugboat {
+        .markerIcon {
+          width: 56rpx;
+          height: 56rpx;
+          border-radius: $radius-round;
+          background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+          box-shadow: 0 4rpx 12rpx rgba(22, 93, 255, 0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .markerText {
+            font-size: 22rpx;
+            color: $color-text-white;
+            font-weight: $font-weight-bold;
+          }
+        }
+      }
+
+      &.alert {
+        .markerIcon {
+          width: 48rpx;
+          height: 48rpx;
+          border-radius: $radius-round;
+          background: linear-gradient(135deg, $color-error 0%, #ff6b6b 100%);
+          box-shadow: 0 4rpx 12rpx rgba(245, 63, 63, 0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          animation: blink 1.5s infinite;
+
+          .markerText {
+            font-size: 20rpx;
+            color: $color-text-white;
+            font-weight: $font-weight-bold;
+          }
+        }
+      }
+    }
+  }
+
+  .infoPanel {
+    position: absolute;
+    top: 20rpx;
+    left: $page-padding;
+    right: $page-padding;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    box-shadow: $shadow-float;
+
+    .panelTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-sm;
+    }
+
+    .panelStats {
+      display: flex;
+      justify-content: space-between;
+
+      .statItem {
+        text-align: center;
+        flex: 1;
+
+        .statNumber {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          color: $color-primary;
+          display: block;
+        }
+
+        .statLabel {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+      }
+    }
+  }
+
+  .legendPanel {
+    position: absolute;
+    bottom: 140rpx;
+    left: $page-padding;
+    background-color: $color-bg-card;
+    border-radius: $radius-md;
+    padding: $spacing-sm $spacing-md;
+    box-shadow: $shadow-float;
+
+    .legendItem {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-xs;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .legendDot {
+        width: 20rpx;
+        height: 20rpx;
+        border-radius: $radius-round;
+
+        &.task {
+          background-color: $color-warning;
+        }
+
+        &.tugboat {
+          background-color: $color-primary;
+        }
+
+        &.alert {
+          background-color: $color-error;
+        }
+      }
+
+      .legendText {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .alertPanel {
+    position: absolute;
+    bottom: 140rpx;
+    right: $page-padding;
+    left: auto;
+    max-width: 320rpx;
+    background-color: $color-bg-card;
+    border-radius: $radius-md;
+    padding: $spacing-sm $spacing-md;
+    box-shadow: $shadow-float;
+
+    .alertTitle {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-error;
+      margin-bottom: $spacing-xs;
+    }
+
+    .alertList {
+      .alertItem {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        margin-bottom: 4rpx;
+        padding-left: 16rpx;
+        position: relative;
+
+        &::before {
+          content: '·';
+          position: absolute;
+          left: 0;
+          color: $color-error;
+          font-weight: $font-weight-bold;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 125, 0, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16rpx rgba(255, 125, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 125, 0, 0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

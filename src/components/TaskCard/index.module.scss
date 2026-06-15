@@ -1,0 +1,165 @@
+@use '@/styles/variables.scss' as *;
+
+.taskCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    box-shadow: $shadow-card-hover;
+    transform: translateY(2rpx);
+  }
+
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-md;
+    border-bottom: 1rpx solid $color-divider;
+
+    .taskNo {
+      display: flex;
+      align-items: baseline;
+      gap: $spacing-xs;
+
+      .taskNoLabel {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+
+      .taskNoValue {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+    }
+  }
+
+  .cardBody {
+    .taskType {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      margin-bottom: $spacing-md;
+
+      .typeIcon {
+        width: 80rpx;
+        height: 80rpx;
+        border-radius: $radius-md;
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .typeIconText {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          color: $color-text-white;
+        }
+      }
+
+      .typeInfo {
+        flex: 1;
+
+        .typeName {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          display: block;
+          margin-bottom: 4rpx;
+        }
+
+        .shipName {
+          font-size: $font-size-sm;
+          color: $color-text-secondary;
+        }
+      }
+    }
+
+    .taskInfo {
+      .infoRow {
+        display: flex;
+        align-items: center;
+        margin-bottom: $spacing-sm;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .infoLabel {
+          width: 80rpx;
+          font-size: $font-size-sm;
+          color: $color-text-tertiary;
+          flex-shrink: 0;
+        }
+
+        .infoValue {
+          flex: 1;
+          font-size: $font-size-sm;
+          color: $color-text-primary;
+        }
+      }
+    }
+  }
+
+  .cardFooter {
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-divider;
+    display: flex;
+    justify-content: flex-end;
+
+    .acceptBtn {
+      height: $button-height-md;
+      padding: 0 $spacing-xl;
+      border-radius: $radius-button;
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-base;
+
+      &:active {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      .acceptBtnText {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-white;
+      }
+    }
+
+    .executeBtn {
+      height: $button-height-md;
+      padding: 0 $spacing-xl;
+      border-radius: $radius-button;
+      background-color: $color-bg-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-base;
+
+      &:active {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      .executeBtnText {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-primary;
+      }
+    }
+
+    .dispatchTip {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+}

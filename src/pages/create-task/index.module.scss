@@ -1,0 +1,210 @@
+@use '@/styles/variables.scss' as *;
+
+.createTaskPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 160rpx;
+
+  .formSection {
+    background-color: $color-bg-card;
+    margin: $spacing-md $page-padding;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-card;
+
+    .sectionTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      padding: $spacing-md $spacing-lg;
+      border-bottom: 1rpx solid $color-divider;
+    }
+
+    .formItem {
+      display: flex;
+      align-items: center;
+      padding: $spacing-md $spacing-lg;
+      border-bottom: 1rpx solid $color-divider;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .formLabel {
+        width: 160rpx;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        flex-shrink: 0;
+      }
+
+      .formValue {
+        flex: 1;
+        font-size: $font-size-sm;
+        color: $color-text-primary;
+        text-align: right;
+
+        &.placeholder {
+          color: $color-text-tertiary;
+        }
+      }
+
+      .formArrow {
+        font-size: $font-size-lg;
+        color: $color-text-tertiary;
+        margin-left: $spacing-sm;
+      }
+
+      .formInput {
+        flex: 1;
+        font-size: $font-size-sm;
+        color: $color-text-primary;
+        text-align: right;
+        background: transparent;
+        border: none;
+        outline: none;
+      }
+    }
+  }
+
+  .typeSelector {
+    display: flex;
+    gap: $spacing-sm;
+    padding: $spacing-lg;
+
+    .typeOption {
+      flex: 1;
+      height: 100rpx;
+      border-radius: $radius-md;
+      border: 2rpx solid $color-border;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-base;
+
+      &.active {
+        border-color: $color-primary;
+        background-color: $color-bg-primary;
+
+        .typeName {
+          color: $color-primary;
+          font-weight: $font-weight-medium;
+        }
+      }
+
+      .typeIcon {
+        width: 48rpx;
+        height: 48rpx;
+        border-radius: $radius-round;
+        background-color: $color-bg-primary;
+        color: $color-primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        margin-bottom: 4rpx;
+      }
+
+      .typeName {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    .stepBtn {
+      width: 56rpx;
+      height: 56rpx;
+      border-radius: $radius-round;
+      background-color: $color-bg-primary;
+      color: $color-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+
+      &.disabled {
+        background-color: $color-bg-hover;
+        color: $color-text-disabled;
+      }
+    }
+
+    .stepValue {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      min-width: 60rpx;
+      text-align: center;
+    }
+  }
+
+  .remarkInput {
+    width: 100%;
+    min-height: 160rpx;
+    padding: $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    background-color: $color-bg-page;
+    border-radius: $radius-md;
+    line-height: $line-height-normal;
+    border: none;
+    outline: none;
+  }
+
+  .bottomBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: $color-bg-card;
+    padding: $spacing-md $page-padding;
+    padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+    box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+    display: flex;
+    gap: $spacing-md;
+
+    .btn {
+      flex: 1;
+      height: $button-height-lg;
+      border-radius: $radius-button;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-base;
+
+      &:active {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      &.primary {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+        .btnText {
+          color: $color-text-white;
+        }
+      }
+
+      &.secondary {
+        background-color: $color-bg-card;
+        border: 1rpx solid $color-border;
+
+        .btnText {
+          color: $color-text-primary;
+        }
+      }
+
+      .btnText {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+@use '@/styles/variables.scss' as *;
+
+.handoverPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 120rpx;
+
+  .currentShift {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    padding: $spacing-xl $page-padding;
+    color: $color-text-white;
+
+    .shiftTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-md;
+    }
+
+    .shiftInfo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .personInfo {
+        .personName {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          display: block;
+          margin-bottom: 4rpx;
+        }
+
+        .personRole {
+          font-size: $font-size-sm;
+          opacity: 0.9;
+        }
+      }
+
+      .shiftTime {
+        text-align: right;
+
+        .timeLabel {
+          font-size: $font-size-sm;
+          opacity: 0.9;
+          display: block;
+          margin-bottom: 4rpx;
+        }
+
+        .timeValue {
+          font-size: $font-size-md;
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+  }
+
+  .pendingSection {
+    margin: $spacing-md $page-padding;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-md;
+
+      .sectionTitle {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+
+      .taskCount {
+        font-size: $font-size-sm;
+        color: $color-primary;
+        background-color: $color-bg-primary;
+        padding: 4rpx 16rpx;
+        border-radius: $radius-round;
+      }
+    }
+
+    .pendingList {
+      .pendingItem {
+        display: flex;
+        align-items: center;
+        padding: $spacing-sm 0;
+        border-bottom: 1rpx solid $color-divider;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .taskIcon {
+          width: 56rpx;
+          height: 56rpx;
+          border-radius: $radius-md;
+          background-color: $color-bg-primary;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: $spacing-md;
+          flex-shrink: 0;
+
+          .iconText {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+            color: $color-primary;
+          }
+        }
+
+        .taskInfo {
+          flex: 1;
+          min-width: 0;
+
+          .taskNo {
+            font-size: $font-size-md;
+            color: $color-text-primary;
+            font-weight: $font-weight-medium;
+            display: block;
+            margin-bottom: 4rpx;
+            @include text-ellipsis;
+          }
+
+          .taskDesc {
+            font-size: $font-size-xs;
+            color: $color-text-tertiary;
+            @include text-ellipsis;
+          }
+        }
+
+        .arrow {
+          font-size: $font-size-lg;
+          color: $color-text-tertiary;
+          margin-left: $spacing-sm;
+        }
+      }
+    }
+  }
+
+  .actionSection {
+    display: flex;
+    gap: $spacing-md;
+    padding: 0 $page-padding;
+    margin-bottom: $spacing-md;
+
+    .actionBtn {
+      flex: 1;
+      height: $button-height-lg;
+      border-radius: $radius-button;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all $transition-base;
+
+      &:active {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      &.primary {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+        .btnText {
+          color: $color-text-white;
+        }
+      }
+
+      &.secondary {
+        background-color: $color-bg-card;
+        border: 1rpx solid $color-border;
+
+        .btnText {
+          color: $color-text-primary;
+        }
+      }
+
+      .btnText {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }
+
+  .historySection {
+    margin: 0 $page-padding;
+
+    .sectionTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-md;
+    }
+
+    .historyList {
+      .historyCard {
+        background-color: $color-bg-card;
+        border-radius: $radius-lg;
+        padding: $spacing-lg;
+        margin-bottom: $spacing-md;
+        box-shadow: $shadow-card;
+
+        .cardHeader {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: $spacing-md;
+
+          .shiftType {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+
+            .typeBadge {
+              width: 12rpx;
+              height: 12rpx;
+              border-radius: $radius-round;
+              background-color: $color-success;
+
+              &.night {
+                background-color: $color-primary;
+              }
+            }
+
+            .typeText {
+              font-size: $font-size-md;
+              font-weight: $font-weight-semibold;
+              color: $color-text-primary;
+            }
+          }
+
+          .statusText {
+            font-size: $font-size-sm;
+            color: $color-success;
+
+            &.pending {
+              color: $color-warning;
+            }
+          }
+        }
+
+        .cardBody {
+          .infoRow {
+            display: flex;
+            margin-bottom: $spacing-sm;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .infoLabel {
+              width: 120rpx;
+              font-size: $font-size-sm;
+              color: $color-text-tertiary;
+              flex-shrink: 0;
+            }
+
+            .infoValue {
+              flex: 1;
+              font-size: $font-size-sm;
+              color: $color-text-primary;
+            }
+          }
+        }
+      }
+    }
+  }
+}

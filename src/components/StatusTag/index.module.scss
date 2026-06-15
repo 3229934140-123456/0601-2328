@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 0 $spacing-sm;
+  border-radius: $radius-round;
+  white-space: nowrap;
+
+  &.small {
+    height: 36rpx;
+    .text {
+      font-size: $font-size-xs;
+    }
+    .dot {
+      width: 10rpx;
+      height: 10rpx;
+    }
+  }
+
+  &.medium {
+    height: 48rpx;
+    .text {
+      font-size: $font-size-sm;
+    }
+    .dot {
+      width: 14rpx;
+      height: 14rpx;
+    }
+  }
+
+  &.large {
+    height: 56rpx;
+    padding: 0 $spacing-md;
+    .text {
+      font-size: $font-size-md;
+    }
+    .dot {
+      width: 16rpx;
+      height: 16rpx;
+    }
+  }
+
+  .dot {
+    border-radius: $radius-round;
+    background-color: currentColor;
+  }
+
+  .text {
+    font-weight: $font-weight-medium;
+    line-height: 1;
+  }
+
+  &.pending {
+    background-color: rgba(255, 125, 0, 0.12);
+    color: $color-warning;
+  }
+
+  &.accepted {
+    background-color: rgba(22, 93, 255, 0.12);
+    color: $color-primary;
+  }
+
+  &.inProgress {
+    background-color: rgba(22, 93, 255, 0.12);
+    color: $color-primary;
+  }
+
+  &.completed {
+    background-color: rgba(0, 180, 42, 0.12);
+    color: $color-success;
+  }
+
+  &.cancelled {
+    background-color: rgba(134, 144, 156, 0.12);
+    color: $color-text-tertiary;
+  }
+}

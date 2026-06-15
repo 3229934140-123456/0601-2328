@@ -1,0 +1,221 @@
+@use '@/styles/variables.scss' as *;
+
+.recordsPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 120rpx;
+
+  .statsSection {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    padding: $spacing-xl $page-padding;
+    color: $color-text-white;
+
+    .statsTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-lg;
+    }
+
+    .statsGrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+
+      .statCard {
+        width: calc(50% - #{$spacing-sm});
+        background-color: rgba(255, 255, 255, 0.15);
+        border-radius: $radius-md;
+        padding: $spacing-md;
+        backdrop-filter: blur(10rpx);
+
+        .statNumber {
+          font-size: $font-size-xxl;
+          font-weight: $font-weight-bold;
+          display: block;
+          line-height: 1.2;
+          margin-bottom: 4rpx;
+        }
+
+        .statLabel {
+          font-size: $font-size-xs;
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+
+  .chartSection {
+    background-color: $color-bg-card;
+    margin: $spacing-md $page-padding;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+
+    .sectionTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-md;
+    }
+
+    .chartContainer {
+      height: 240rpx;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding-top: $spacing-lg;
+      position: relative;
+
+      .gridLine {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1rpx;
+        background-color: $color-divider;
+
+        &.top {
+          top: 0;
+        }
+
+        &.middle {
+          top: 50%;
+        }
+      }
+
+      .barGroup {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+
+        .bar {
+          width: 32rpx;
+          background: linear-gradient(180deg, $color-primary-light 0%, $color-primary 100%);
+          border-radius: 4rpx 4rpx 0 0;
+          transition: height 0.3s ease;
+        }
+
+        .barLabel {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          margin-top: $spacing-sm;
+        }
+      }
+    }
+  }
+
+  .filterSection {
+    display: flex;
+    gap: $spacing-sm;
+    padding: 0 $page-padding;
+    margin-bottom: $spacing-md;
+
+    .filterBtn {
+      padding: 0 $spacing-md;
+      height: 56rpx;
+      border-radius: $radius-button;
+      background-color: $color-bg-card;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1rpx solid $color-border;
+      transition: all $transition-base;
+
+      &.active {
+        background-color: $color-bg-primary;
+        border-color: $color-primary;
+
+        .filterText {
+          color: $color-primary;
+          font-weight: $font-weight-medium;
+        }
+      }
+
+      .filterText {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .recordsList {
+    padding: 0 $page-padding;
+  }
+
+  .recordCard {
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-md;
+    box-shadow: $shadow-card;
+
+    .cardHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-md;
+      padding-bottom: $spacing-md;
+      border-bottom: 1rpx solid $color-divider;
+
+      .taskNo {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+
+      .statusTag {
+        font-size: $font-size-xs;
+        padding: 4rpx 12rpx;
+        border-radius: $radius-round;
+        background-color: rgba(0, 180, 42, 0.12);
+        color: $color-success;
+      }
+    }
+
+    .cardBody {
+      .recordRow {
+        display: flex;
+        margin-bottom: $spacing-sm;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .recordLabel {
+          width: 120rpx;
+          font-size: $font-size-sm;
+          color: $color-text-tertiary;
+          flex-shrink: 0;
+        }
+
+        .recordValue {
+          flex: 1;
+          font-size: $font-size-sm;
+          color: $color-text-primary;
+        }
+      }
+    }
+
+    .cardFooter {
+      margin-top: $spacing-md;
+      padding-top: $spacing-md;
+      border-top: 1rpx solid $color-divider;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .timeInfo {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+
+      .detailBtn {
+        font-size: $font-size-sm;
+        color: $color-primary;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }
+}
